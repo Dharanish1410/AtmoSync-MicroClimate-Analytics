@@ -39,7 +39,12 @@ Traditional supply chain monitoring systems often fail to detect hyperlocal temp
 ---
 
 ## 📋 Review & Progress Notes
-1. **Portal Submissions (ITS/DA/1751):** Week 1 and Week 2 write-ups submitted; tracking team review status.
+1. **Portal Submissions (ITS/DA/1751):**Week 3 and Week 4 write-ups submitted; tracking team review status.
 2. **Pipeline Status:** Verified Kafka ingestion into RAW_IOT_TELEMETRY, dbt staging tests, and Superset charts.
 3. **Review Notes:** Maintaining daily main branch commits and validating end-to-end telemetry flow.
 4. **Data Quality & Models:** Reviewing dbt staging transformations, schema tests, and Superset dashboard metrics.
+
+## Dashboard KPIs & Review Notes
+- **Telemetry Events Over Time:** Tracks daily NORMAL, ALERT, and WARNING telemetry counts across container shipments.
+- **Micro-Climate Drift (Temperature vs. Humidity):** Monitors average humidity (%) and temperature (°C) shifts to flag early environmental drift.
+- **Spoilage Risk & Status Breakdown:** Summarizes container health distribution (NORMAL vs. ALERT/WARNING) to support timely reroute and arbitrage decisions.
