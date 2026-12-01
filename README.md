@@ -48,3 +48,7 @@ Traditional supply chain monitoring systems often fail to detect hyperlocal temp
 - **Telemetry Events Over Time:** Tracks daily NORMAL, ALERT, and WARNING telemetry counts across container shipments.
 - **Micro-Climate Drift (Temperature vs. Humidity):** Monitors average humidity (%) and temperature (°C) shifts to flag early environmental drift.
 - **Spoilage Risk & Status Breakdown:** Summarizes container health distribution (NORMAL vs. ALERT/WARNING) to support timely reroute and arbitrage decisions.
+
+  ### Upcoming Roadmap (Weeks 3–4)
+- Complete local Docker/Superset dashboard import and publish the validated overview view.
+- Add spoilage risk and reroute arbitrage views alongside scheduled pipeline checks.
