@@ -96,4 +96,6 @@
   ## Apache Superset Overview Dashboard
   
   The verified Superset dashboard tracks cold-chain inventory distribution and active record counts across the AtmoSync pipeline (`Atmosync Brand Distribution` and `Atmosync Total Count: 50`).
+  - **Snowflake & BI Parity Verification (Dec 6):** Confirmed `50` active product records across `SNOWFLAKE_LEARNING_DB.PUBLIC.ATMOSYNC_MASTER` and Apache Superset (`Atmosync Brand Distribution`), with `7` `dbt` schema tests passing.
+- **Repository Assets:** Added `docs/` directory for visual dashboard documentation and finalized end-to-end validation notes ahead of the Dec 10 project wrap-up.
   
