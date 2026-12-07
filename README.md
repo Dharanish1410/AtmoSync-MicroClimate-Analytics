@@ -20,5 +20,69 @@ Traditional supply chain monitoring systems often fail to detect hyperlocal temp
 
 ## 🏗️ System Architecture
 
-```text
+
 [Source Data / Sensors] -> [Apache Kafka] -> [Snowflake] -> [dbt Transformation & Tests] -> [Apache Superset BI]
+
+1.Ingestion Layer (Apache Kafka): Collects real-time container micro-climate telemetry, including timestamp, container ID, commodity, temperature, humidity, vibration, and status.
+
+2.Data Warehouse (Snowflake): Stores raw incoming telemetry events in SNOWFLAKE_LEARNING_DB.PUBLIC.RAW_IOT_TELEMETRY and analytical models in ATMOSYNC_MASTER.
+
+3.Transformation & Quality (dbt): Uses four staging models (stg_products, stg_components, stg_resale_market, stg_warranty) to clean and transform datasets. Seven schema tests have successfully passed.
+
+4.Visualization Layer (Apache Superset): Provides the AtmoSync Overview Dashboard for monitoring telemetry events, temperature, humidity, and spoilage risk indicators.
+
+📂 Repository Structure
++ data/ — Sample datasets, cleaned CSVs, and reference parameters.
+
++ dbt/ — dbt project configuration, four staging models, and schema tests.
+
++ docs/ — Project documentation and dashboard visual assets.
+
++ kafka/ — Python IoT telemetry simulator and Kafka producer/consumer scripts.
+
++ sql/ — Snowflake DDL (ATMOSYNC_MASTER.sql) and analytical SQL queries (spoilage_arbitrage.sql).
+
++ superset/ — Dashboard configurations and exports.
+
++ atmosync_analysis.ipynb — Exploratory data analysis notebook.
+
++ README.md — Project overview, architecture, and documentation.
+
+📋 Review & Progress Notes (Weeks 1–4)
++ Portal Submissions (ITS/DA/1751): Weeks 1–4 internship progress write-ups submitted and verified.
+
++ Ingestion & Warehouse Setup: Apache Kafka telemetry ingestion into SNOWFLAKE_LEARNING_DB.PUBLIC.RAW_IOT_TELEMETRY and analytical table ATMOSYNC_MASTER verified.
+
++ Data Transformation & Quality (dbt): Four staging models (Products, Components, Resale Market, Warranty) developed and validated with seven passing schema tests (zero errors).
+
++ BI & Dashboard Verification: Local Docker/Superset Overview Dashboard imported and validated against Snowflake KPIs (Atmosync Brand Distribution and Atmosync Total Count: 50).
+
++ End-to-End Sign-Off (Dec 7): Finalized documentation cleanup, repository asset structure, and full pipeline parity checks ahead of the Dec 10 project wrap-up.
+
+📊 Dashboard KPIs
++ Telemetry Events Over Time: Tracks daily NORMAL, ALERT, and WARNING telemetry counts across container shipments.
+
++ Micro-Climate Drift (Temperature vs. Humidity): Monitors average humidity (%) and temperature (°C) shifts to flag early environmental drift.
+
++ Spoilage Risk & Status Breakdown: Summarizes container health distribution (NORMAL vs. ALERT/WARNING) to support timely reroute and arbitrage decisions.
+
++ Inventory & Brand Distribution: Tracks active product records (50 verified items) across categories and brands in ATMOSYNC_MASTER.
+
+🛠️ Technologies Used
++ Python
+
++ SQL
+
++ Snowflake
+
++ dbt
+
++ Apache Kafka
+
++ Apache Superset
+
++ GitHub
+
+## Project: AtmoSync - Micro-Climate Arbitrage Analytics
+
+Focus Area: Data Analytics, Pipeline Engineering & Data Quality Validation
