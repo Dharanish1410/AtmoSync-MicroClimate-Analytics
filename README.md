@@ -23,30 +23,39 @@ Traditional supply chain monitoring systems often fail to detect hyperlocal temp
 
 [Source Data / Sensors] -> [Apache Kafka] -> [Snowflake] -> [dbt Transformation & Tests] -> [Apache Superset BI]
 
-1.Ingestion Layer (Apache Kafka): Collects real-time container micro-climate telemetry, including timestamp, container ID, commodity, temperature, humidity, vibration, and status.
+ 
+1. Ingestion Layer (Apache Kafka): Collects real-time container micro-climate telemetry, including timestamp, container ID, commodity, temperature, humidity, vibration, and status.
 
-2.Data Warehouse (Snowflake): Stores raw incoming telemetry events in SNOWFLAKE_LEARNING_DB.PUBLIC.RAW_IOT_TELEMETRY and analytical models in ATMOSYNC_MASTER.
+2. Data Warehouse (Snowflake): Stores raw incoming telemetry events in SNOWFLAKE_LEARNING_DB.PUBLIC.RAW_IOT_TELEMETRY and analytical models in ATMOSYNC_MASTER.
 
-3.Transformation & Quality (dbt): Uses four staging models (stg_products, stg_components, stg_resale_market, stg_warranty) to clean and transform datasets. Seven schema tests have successfully passed.
+3. Transformation & Quality (dbt): Uses four staging models (stg_products, stg_components, stg_resale_market, stg_warranty) to clean and transform datasets. Seven schema tests have successfully passed.
 
-4.Visualization Layer (Apache Superset): Provides the AtmoSync Overview Dashboard for monitoring telemetry events, temperature, humidity, and spoilage risk indicators.
+4. Visualization Layer (Apache Superset): Provides the AtmoSync Overview Dashboard for monitoring telemetry events, temperature, humidity, and spoilage risk indicators.
+
+📈 Apache Superset Overview Dashboard
+The AtmoSync Overview Dashboard connects directly to Snowflake (SNOWFLAKE_LEARNING_DB.PUBLIC.ATMOSYNC_MASTER) to deliver real-time visibility into container micro-climate conditions and inventory health:
++ KPI Verification: Validated exact record parity between Snowflake and Apache Superset (Atmosync Total Count: 50 active product records and Atmosync Brand Distribution).
+
++ Real-Time Drift Monitoring: Tracks daily telemetry events (NORMAL, WARNING, ALERT) alongside temperature (°C) and humidity (%) trends to flag early spoilage risks.
+
++ Arbitrage Decision Support: Highlights at-risk transit shipments so logistics teams can trigger timely rerouting to alternative resale markets.
 
 📂 Repository Structure
-+ data/ — Sample datasets, cleaned CSVs, and reference parameters.
+1. data/ — Sample datasets, cleaned CSVs, and reference parameters.
 
-+ dbt/ — dbt project configuration, four staging models, and schema tests.
+2. dbt/ — dbt project configuration, four staging models, and schema tests.
 
-+ docs/ — Project documentation and dashboard visual assets.
+3. docs/ — Project documentation and dashboard visual assets.
 
-+ kafka/ — Python IoT telemetry simulator and Kafka producer/consumer scripts.
+4. kafka/ — Python IoT telemetry simulator and Kafka producer/consumer scripts.
 
-+ sql/ — Snowflake DDL (ATMOSYNC_MASTER.sql) and analytical SQL queries (spoilage_arbitrage.sql).
+5. sql/ — Snowflake DDL (ATMOSYNC_MASTER.sql) and analytical SQL queries (spoilage_arbitrage.sql).
 
-+ superset/ — Dashboard configurations and exports.
+6. superset/ — Dashboard configurations and exports.
 
-+ atmosync_analysis.ipynb — Exploratory data analysis notebook.
+7. atmosync_analysis.ipynb — Exploratory data analysis notebook.
 
-+ README.md — Project overview, architecture, and documentation.
+8. README.md — Project overview, architecture, and documentation.
 
 📋 Review & Progress Notes (Weeks 1–4)
 + Portal Submissions (ITS/DA/1751): Weeks 1–4 internship progress write-ups submitted and verified.
@@ -69,20 +78,20 @@ Traditional supply chain monitoring systems often fail to detect hyperlocal temp
 + Inventory & Brand Distribution: Tracks active product records (50 verified items) across categories and brands in ATMOSYNC_MASTER.
 
 🛠️ Technologies Used
-+ Python
+~ Python
 
-+ SQL
+~ SQL
 
-+ Snowflake
+~ Snowflake
 
-+ dbt
+~ dbt
 
-+ Apache Kafka
+~ Apache Kafka
 
-+ Apache Superset
+~ Apache Superset
 
-+ GitHub
+~ GitHub
 
-## Project: AtmoSync - Micro-Climate Arbitrage Analytics
+-- Project: AtmoSync - Micro-Climate Arbitrage Analytics
 
-Focus Area: Data Analytics, Pipeline Engineering & Data Quality Validation
+-- Focus Area: Data Analytics, Pipeline Engineering & Data Quality Validation
