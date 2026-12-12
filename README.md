@@ -64,6 +64,11 @@ The AtmoSync Overview Dashboard connects directly to Snowflake (`SNOWFLAKE_LEARN
 - **dbt Quality Check:** `dbt run && dbt test`
 - **Snowflake Master Grain Check:** `SELECT COUNT(*) FROM SNOWFLAKE_LEARNING_DB.PUBLIC.ATMOSYNC_MASTER;` (Expected: `50`)
 
+### 3. Key Engineering Takeaways
+- **Raw vs. Analytical Isolation:** Separating streaming ingestion (`RAW_IOT_TELEMETRY`) from modeled warehouse tables (`ATMOSYNC_MASTER`) prevented upstream telemetry spikes from impacting Superset dashboard performance.
+- **Automated Schema Guardrails:** Enforcing `7/7` `dbt` schema tests (`unique`, `not_null`, accepted values) caught null and duplicate anomalies prior to BI refresh.
+- **End-to-End Parity Verification:** Cross-validating SQL record counts against Superset KPIs guaranteed zero discrepancy between warehouse analytics and executive reporting.
+
 ## 📋 Review & Progress Notes (Weeks 1–4)
 
 1. **Portal Submissions (`ITS/DA/1751`):** Weeks 1–4 internship progress write-ups submitted and verified.
@@ -72,6 +77,7 @@ The AtmoSync Overview Dashboard connects directly to Snowflake (`SNOWFLAKE_LEARN
 4. **BI & Dashboard Verification:** Local Docker/Superset Overview Dashboard imported and validated against Snowflake KPIs (`Atmosync Brand Distribution` and `Atmosync Total Count: 50`).
 5. **End-to-End Sign-Off (Dec 7):** Finalized documentation cleanup, repository asset structure, and full pipeline parity checks ahead of the Dec 10 project wrap-up.
 6. **Final Project Wrap-Up & Team Sign-Off (Dec 10):** Completed end-to-end pipeline freeze across Apache Kafka, Snowflake (`RAW_IOT_TELEMETRY` & `ATMOSYNC_MASTER`), `dbt` (`7/7` schema tests passing), SQL arbitrage validation, and Apache Superset BI (`50` verified active product records) with full team sign-off (Dharanish B, Aarif, and Aradhya).
+7. **20-Day Commit Milestone & Engineering Takeaways (Dec 12):** Documented production engineering takeaways and completed the `20/20` continuous commit streak for the Weeks 1–4 progress review.
 
 ## 📊 Dashboard KPIs
 
