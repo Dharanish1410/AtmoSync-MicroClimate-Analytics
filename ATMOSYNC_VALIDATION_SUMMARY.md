@@ -17,3 +17,15 @@
 ## 3. Next Steps
 - Share final status update with collaborator (Aradhya) and push commit/documentation.
 - Optional: Publish draft Superset dashboard or add extra metrics once reviewed.
+## 4. Verification & Parity Summary (Dec 2026)
+
+### Active Pipeline: BigQuery Sandbox (`project-10fcf199-f69f-4713-87c`)
+- Ingestion: Local Kafka batch loader (`kafka/consumer_bq.py`) using `gcloud` ADC (`main` @ `1502006`)
+- Verified layers: `raw.raw_iot_telemetry` -> `staging.stg_iot_telemetry` (View) -> `marts.mart_container_alerts` (Table)
+- Row counts: `raw_cnt = 195`, `stg_cnt = 195`, `mart_cnt = 195` (internal parity verified)
+
+### Historical Baseline: Snowflake & dbt (Aradhya)
+- dbt Core: `1.13.0-b1` | Snowflake Adapter: `1.12.5`
+- Staging models (4): `stg_products`, `stg_components`, `stg_resale_market`, `stg_warranty`
+- Dec 8 verification: `7/7 PASS`, `0` warnings, `0` errors, `0` skipped
+- Cross-platform live parity status: **N/A (Blocked)** — Snowflake free trial expired and virtual warehouses are suspended, preventing fresh `dbt debug`/test execution or live Snowflake-to-BigQuery row-count comparison.
